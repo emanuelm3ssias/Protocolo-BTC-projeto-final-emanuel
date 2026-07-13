@@ -2,8 +2,8 @@
 
 **Venda de colecionáveis digitais surpresa usando micropagamentos privados com Cashu Ecash.**
 
-> Projeto Final da disciplina **Protocolo Bitcoin** (UnB/MIT)
-> Aluno: Emanuel
+> Projeto Final da disciplina **Protocolo Bitcoin** (UnB)
+> Aluno: Emanuel Messias
 
 ---
 
@@ -36,6 +36,7 @@ Uma aplicação web minimalista que vende uma única figurinha rara da Copa do M
 ├── .gitignore               # Regras do Git
 ├── requirements.txt         # Dependências mínimas (5 pacotes)
 ├── README.md                # Este arquivo
+├── docs/                    # Artigo explicativo (hospedado no GitHub Pages)
 ├── static/
 │   ├── index.html           # Frontend único (HTML/CSS/JS vanilla)
 │   └── img/                 # Imagens das figurinhas
