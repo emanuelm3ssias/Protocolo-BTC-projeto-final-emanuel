@@ -22,8 +22,8 @@ Uma aplicação web minimalista que vende uma única figurinha rara da Copa do M
 
 ## 🔗 Links Obrigatórios
 
-- **[📹 Apresentação em Vídeo (A ser preenchido)]()**
-- **[📄 Artigo Web — GitHub Pages (A ser preenchido)]()**
+- **[📹 Apresentação em Vídeo]()**
+- **[📄 Artigo Web — GitHub Pages]()**
 
 ---
 
@@ -60,7 +60,7 @@ Uma aplicação web minimalista que vende uma única figurinha rara da Copa do M
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/SEU_USUARIO/projeto-final-emanuel.git
+git clone https://github.com/Prof-Edil/projeto-final-emanuel.git
 cd projeto-final-emanuel
 ```
 
