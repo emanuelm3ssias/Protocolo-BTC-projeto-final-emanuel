@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Ambiente
+.env
+
+# Cashu wallet data
+.cashu/
+.cashu_backend/
+*.db
+
+# Node (legado)
+node_modules/
+.next/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit (legado)
+.streamlit/
