@@ -1,207 +1,164 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Figurinha Surpresa — Copa do Mundo 2026</title>
-    <meta name="description"
-        content="Compre uma figurinha rara surpresa da Copa do Mundo 2026 usando micropagamentos Lightning via Cashu Ecash.">
+    <title>A Figurinha Surpresa — Loja</title>
+    <meta name="description" content="Compre uma figurinha rara surpresa da Copa do Mundo 2026 usando micropagamentos Lightning via Cashu Ecash.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- QRCode.js — lib confiável do cdnjs -->
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
-        /* ============================================ */
-        /* RESET & BASE                                 */
-        /* ============================================ */
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root{
+            --paper:#f1e7cf;
+            --paper-dark:#e8dabc;
+            --pitch:#173d2d;
+            --pitch-2:#0f2a1e;
+            --foil:#c69a3b;
+            --ink:#1d1b16;
+            --stamp:#a63a2c;
+            --line:#b6a06a;
+            --mint:#3c6e58;
+            --max:920px;
+        }
+        *{box-sizing:border-box;}
+        body{
+            margin:0;
+            background:var(--paper);
+            background-image:
+            radial-gradient(circle at 1px 1px, rgba(29,27,22,0.05) 1px, transparent 0);
+            background-size:22px 22px;
+            color:var(--ink);
+            font-family:"Source Serif 4", serif;
+            line-height:1.65;
+            -webkit-font-smoothing:antialiased;
+        }
+        h1,h2,h3, .display{
+            font-family:"Anton", sans-serif;
+            font-weight:400;
+            letter-spacing:0.5px;
+            text-transform:uppercase;
+            color:var(--pitch-2);
+        }
+        a{color:var(--pitch);}
+        a:hover{color:var(--stamp);}
+        
+        .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+        
+        .topbar{
+            background:var(--pitch-2);
+            color:var(--paper);
+            padding:10px 0;
+            font-family:"JetBrains Mono", monospace;
+            font-size:0.78rem;
+            letter-spacing:1px;
+            text-align:center;
         }
 
-        :root {
-            --bg-primary: #0a0a0f;
-            --bg-card: rgba(255, 255, 255, 0.04);
-            --bg-card-hover: rgba(255, 255, 255, 0.07);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --text-primary: #f0f0f5;
-            --text-secondary: #8888a0;
-            --text-muted: #555570;
-            --accent-gold: #f0b90b;
-            --accent-gold-dim: rgba(240, 185, 11, 0.15);
-            --accent-purple: #8b5cf6;
-            --accent-purple-dim: rgba(139, 92, 246, 0.15);
-            --accent-green: #22c55e;
-            --accent-green-dim: rgba(34, 197, 94, 0.15);
-            --gradient-main: linear-gradient(135deg, #f0b90b 0%, #f97316 50%, #8b5cf6 100%);
-            --gradient-bg: radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(240, 185, 11, 0.06) 0%, transparent 50%);
-            --radius: 16px;
-            --radius-sm: 10px;
-            --shadow-glow: 0 0 60px rgba(240, 185, 11, 0.08);
-            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        .page {
+            padding:66px 0 20px;
+            position:relative;
         }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
+        .hero-grid{
+            display:grid;
+            grid-template-columns:1.15fr 0.85fr;
+            gap:48px;
+            align-items:center;
+            margin-bottom: 40px;
         }
 
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: var(--gradient-bg);
-            pointer-events: none;
-            z-index: 0;
+        @media (max-width:760px){
+            .hero-grid{grid-template-columns:1fr;}
         }
 
-        /* ============================================ */
-        /* LAYOUT                                       */
-        /* ============================================ */
-        .container {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            max-width: 520px;
-            padding: 24px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
+        .eyebrow{
+            font-family:"JetBrains Mono", monospace;
+            color:var(--foil);
+            font-size:0.8rem;
+            letter-spacing:3px;
+            text-transform:uppercase;
+            margin:0 0 14px;
         }
 
-        /* ============================================ */
-        /* HEADER                                       */
-        /* ============================================ */
-        .header {
-            text-align: center;
-            margin-bottom: 32px;
-            padding-top: 20px;
+        h1{
+            font-size:clamp(2.1rem, 5vw, 3.4rem);
+            line-height:1.05;
+            margin:0 0 18px;
         }
+        h1 span{color:var(--foil); -webkit-text-stroke:1px var(--pitch-2);}
 
-        .header__badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--accent-gold-dim);
-            color: var(--accent-gold);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 6px 14px;
-            border-radius: 100px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(240, 185, 11, 0.2);
-        }
-
-        .header__title {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: var(--gradient-main);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.2;
-            margin-bottom: 8px;
-        }
-
-        .header__subtitle {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        /* ============================================ */
-        /* CARD DA FIGURINHA                             */
-        /* ============================================ */
-        .sticker-card {
-            width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius);
-            overflow: hidden;
-            box-shadow: var(--shadow-glow);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: var(--transition);
+        .lead{
+            font-size:1.12rem;
+            max-width:70ch;
+            color:#3a3527;
             margin-bottom: 24px;
         }
 
-        .sticker-card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(255, 255, 255, 0.12);
+        /* sticker card */
+        .sticker-slot{
+            position:relative;
+            width:min(280px, 100%);
+            margin:0 auto;
+            aspect-ratio:3/4;
+            perspective:900px;
+        }
+        .sticker-base{
+            position:absolute; inset:0;
+            background:linear-gradient(160deg, #0b1a13, #142e20 60%, #0b1a13);
+            border-radius:14px;
+            border:2px solid var(--foil);
+            box-shadow:0 18px 40px rgba(0,0,0,0.45);
+            display:flex; align-items:center; justify-content:center; flex-direction:column;
+            overflow:hidden;
+            transition: all 0.5s ease;
+        }
+        .mystery-content { text-align: center; color: var(--foil); }
+        .mystery-icon { font-size: 4rem; margin-bottom: 10px; font-family:"Anton", sans-serif; }
+        .mystery-label { font-family: "JetBrains Mono", monospace; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; }
+        
+        .peel{
+            position:absolute;
+            top:-2px; right:-2px;
+            width:56%; height:56%;
+            background:linear-gradient(135deg, var(--paper) 45%, var(--paper-dark) 100%);
+            clip-path: polygon(100% 0, 0 0, 100% 100%);
+            border-bottom-left-radius:6px;
+            box-shadow:-6px 8px 16px rgba(0,0,0,0.35);
+            transform-origin: top right;
+            transform: rotate(0deg);
+            transition: transform 0.5s ease;
+        }
+        .sticker-slot:not(.revealed):hover .peel{ transform: rotate(-8deg) translate(-4px, 4px); }
+        .peel::after{
+            content:"CASHU";
+            position:absolute;
+            bottom:14%; left:8%;
+            font-family:"JetBrains Mono", monospace;
+            font-size:0.62rem;
+            letter-spacing:2px;
+            color:var(--pitch);
+            opacity:0.55;
+        }
+        .stamp-badge{
+            position:absolute; bottom:-14px; left:-14px;
+            background:var(--stamp);
+            color:var(--paper);
+            font-family:"JetBrains Mono", monospace;
+            font-size:0.62rem;
+            letter-spacing:1.5px;
+            padding:8px 12px;
+            border-radius:50%;
+            width:64px; height:64px;
+            display:flex; align-items:center; justify-content:center;
+            text-align:center;
+            transform:rotate(-14deg);
+            border:2px dashed var(--paper);
+            box-shadow:0 6px 14px rgba(0,0,0,0.35);
+            z-index: 10;
         }
 
-        .sticker-image-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            background: linear-gradient(145deg, #111118 0%, #0d0d14 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .sticker-image-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: repeating-linear-gradient(45deg,
-                    transparent,
-                    transparent 20px,
-                    rgba(255, 255, 255, 0.01) 20px,
-                    rgba(255, 255, 255, 0.01) 40px);
-            pointer-events: none;
-        }
-
-        .mystery-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .mystery-icon {
-            font-size: 5rem;
-            filter: drop-shadow(0 0 30px rgba(240, 185, 11, 0.3));
-        }
-
-        .mystery-label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-8px);
-            }
-        }
-
-        /* Imagem revelada */
         .sticker-revealed-img {
             width: 100%;
             height: 100%;
@@ -209,498 +166,352 @@
             display: none;
         }
 
-        .sticker-card.revealed .mystery-content {
-            display: none;
-        }
-
-        .sticker-card.revealed .sticker-revealed-img {
+        .sticker-slot.revealed .mystery-content { display: none; }
+        .sticker-slot.revealed .peel { display: none; }
+        .sticker-slot.revealed .stamp-badge { display: none; }
+        .sticker-slot.revealed .sticker-revealed-img {
             display: block;
             animation: revealZoom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
+        
+        .sticker-slot.revealed .sticker-base {
+            background: #fff;
+            border: 8px solid #fff;
+            border-bottom-width: 24px;
+            border-radius: 4px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.25);
+        }
 
         @keyframes revealZoom {
-            0% {
-                transform: scale(0.5) rotate(-5deg);
-                opacity: 0;
-            }
-
-            100% {
-                transform: scale(1) rotate(0deg);
-                opacity: 1;
-            }
+            0% { transform: scale(0.5) rotate(-5deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
 
         .sticker-info {
-            padding: 20px;
             text-align: center;
+            margin-top: 24px;
         }
-
         .sticker-info__name {
-            font-size: 1.3rem;
-            font-weight: 700;
-            margin-bottom: 4px;
+            font-family: "Anton", sans-serif;
+            font-size: 1.8rem;
+            color: var(--pitch-2);
+            text-transform: uppercase;
             display: none;
+            letter-spacing: 1px;
+            margin-bottom: -5px;
         }
-
-        .sticker-card.revealed .sticker-info__name {
-            display: block;
-            animation: slideUp 0.4s ease-out 0.3s both;
-        }
-
         .sticker-info__country {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            display: none;
-        }
-
-        .sticker-card.revealed .sticker-info__country {
-            display: block;
-            animation: slideUp 0.4s ease-out 0.4s both;
-        }
-
-        .sticker-info__placeholder {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .sticker-card.revealed .sticker-info__placeholder {
-            display: none;
-        }
-
-        @keyframes slideUp {
-            from {
-                transform: translateY(10px);
-                opacity: 0;
-            }
-
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        /* ============================================ */
-        /* BOTÕES                                       */
-        /* ============================================ */
-        .buy-btn {
-            width: 100%;
-            padding: 16px 24px;
-            font-size: 1rem;
-            font-weight: 700;
-            font-family: 'Inter', sans-serif;
-            border: none;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            background: var(--gradient-main);
-            color: #0a0a0f;
-            position: relative;
-            overflow: hidden;
-            transition: var(--transition);
-            margin-bottom: 16px;
-        }
-
-        .buy-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .buy-btn:hover:not(:disabled)::before {
-            opacity: 1;
-        }
-
-        .buy-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(240, 185, 11, 0.3);
-        }
-
-        .buy-btn:active:not(:disabled) {
-            transform: translateY(0);
-        }
-
-        .buy-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            filter: grayscale(0.3);
-        }
-
-        .buy-btn.success {
-            background: var(--accent-green);
-            opacity: 1;
-            filter: none;
-        }
-
-        .new-buy-btn {
-            width: 100%;
-            padding: 14px 24px;
+            font-family: "JetBrains Mono", monospace;
             font-size: 0.9rem;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            border: 1px solid var(--accent-gold);
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            background: transparent;
-            color: var(--accent-gold);
-            transition: var(--transition);
-            margin-bottom: 24px;
+            color: var(--stamp);
+            text-transform: uppercase;
+            display: none;
+        }
+        .sticker-info__placeholder {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.85rem;
+            color: var(--line);
+        }
+        .sticker-slot.revealed ~ .sticker-info .sticker-info__name,
+        .sticker-slot.revealed ~ .sticker-info .sticker-info__country {
+            display: block;
+        }
+        .sticker-slot.revealed ~ .sticker-info .sticker-info__placeholder {
             display: none;
         }
 
-        .new-buy-btn:hover {
-            background: var(--accent-gold-dim);
-            transform: translateY(-2px);
+        /* Botões */
+        button {
+            font-family: "JetBrains Mono", monospace;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
         }
 
-        /* ============================================ */
-        /* SEÇÃO DE PAGAMENTO                           */
-        /* ============================================ */
-        .payment-section {
+        .buy-btn, .new-buy-btn {
             width: 100%;
+            padding: 16px;
+            font-size: 0.95rem;
+            background: var(--pitch);
+            color: var(--paper);
+            border-radius: 6px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 4px solid var(--pitch-2);
+        }
+        .buy-btn:hover:not(:disabled), .new-buy-btn:hover {
+            background: var(--mint);
+            border-bottom-color: var(--pitch-2);
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+            margin-bottom: 18px;
+        }
+        .buy-btn:disabled {
+            background: #8e9a93;
+            border-bottom-color: #6d7671;
+            cursor: not-allowed;
+            transform: none;
+            margin-bottom: 16px;
+            border-bottom-width: 4px;
+        }
+        .new-buy-btn {
+            background: var(--stamp);
+            border-bottom-color: #7b291e;
+            display: none;
+        }
+        .new-buy-btn:hover {
+            background: #b53e2e;
+        }
+
+        /* Seção de Pagamento */
+        .payment-section {
             display: none;
             flex-direction: column;
             align-items: center;
             gap: 16px;
             margin-bottom: 24px;
-            animation: fadeIn 0.4s ease-out;
+            background: var(--paper-dark);
+            border: 1px dashed var(--line);
+            padding: 24px;
+            border-radius: 6px;
         }
-
-        .payment-section.visible {
-            display: flex;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        .payment-section.visible { display: flex; }
 
         .qr-wrapper {
             background: white;
             padding: 16px;
-            border-radius: var(--radius-sm);
-            box-shadow: 0 0 40px rgba(240, 185, 11, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            border: 2px solid var(--pitch-2);
+            border-radius: 4px;
         }
 
         .invoice-box {
             width: 100%;
-            background: var(--bg-card);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-sm);
-            padding: 14px;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            padding: 12px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
-
         .invoice-text {
             flex: 1;
-            font-family: 'Courier New', monospace;
-            font-size: 0.7rem;
-            color: var(--text-secondary);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.75rem;
+            color: var(--ink);
             word-break: break-all;
-            line-height: 1.4;
-            max-height: 3.5em;
+            max-height: 4em;
             overflow: hidden;
         }
 
         .copy-btn {
-            flex-shrink: 0;
-            padding: 8px 14px;
+            padding: 8px 12px;
             font-size: 0.75rem;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            background: var(--accent-purple-dim);
-            color: var(--accent-purple);
-            border: 1px solid rgba(139, 92, 246, 0.3);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: var(--transition);
+            background: var(--foil);
+            color: var(--pitch-2);
+            border-radius: 4px;
         }
-
-        .copy-btn:hover {
-            background: rgba(139, 92, 246, 0.25);
-        }
+        .copy-btn:hover { background: #b58c35; }
 
         .confirm-btn {
             width: 100%;
             padding: 12px;
-            margin-top: 8px;
+            background: var(--mint);
+            color: white;
+            border-radius: 4px;
             font-size: 0.9rem;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            background: var(--accent-green-dim);
-            color: var(--accent-green);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            border-radius: 8px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .confirm-btn:hover {
-            background: rgba(34, 197, 94, 0.25);
-        }
-
-        .confirm-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .reset-btn {
-            display: block;
-            margin: 16px auto 0;
-            padding: 8px 16px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            font-family: 'Inter', sans-serif;
-            background: transparent;
-            color: #ef4444;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            border-radius: 100px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .reset-btn:hover {
-            background: rgba(239, 68, 68, 0.1);
-        }
-
-        /* ============================================ */
-        /* COLEÇÃO DE FIGURINHAS                        */
-        /* ============================================ */
-        .collection {
-            width: 100%;
-            margin-bottom: 24px;
-            display: none;
-        }
-
-        .collection.visible {
-            display: block;
-            animation: fadeIn 0.5s ease-out;
-        }
-
-        .collection__title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--text-secondary);
+            border-bottom: 3px solid #284c3c;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 12px;
-            text-align: center;
         }
-
-        .collection__grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
-            gap: 10px;
+        .confirm-btn:hover:not(:disabled) {
+            background: #284c3c;
+            transform: translateY(2px);
+            border-bottom-width: 1px;
+            margin-bottom: 2px;
         }
+        .confirm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .collection__item {
-            background: var(--bg-card);
-            border: 1px solid var(--glass-border);
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .collection__item:hover {
-            border-color: var(--accent-gold);
-            transform: translateY(-2px);
-        }
-
-        .collection__item img {
-            width: 100%;
-            aspect-ratio: 3 / 4;
-            object-fit: cover;
-            display: block;
-        }
-
-        .collection__item-info {
-            padding: 6px 8px;
-            text-align: center;
-        }
-
-        .collection__item-name {
-            font-size: 0.65rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .collection__item-country {
-            font-size: 0.55rem;
-            color: var(--text-muted);
-        }
-
-        /* ============================================ */
-        /* CONFETTI                                     */
-        /* ============================================ */
-        .confetti-container {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 100;
-            overflow: hidden;
-        }
-
-        .confetti-piece {
-            position: absolute;
-            width: 10px;
-            height: 10px;
-            top: -10px;
-            opacity: 0;
-            animation: confettiFall var(--duration) ease-in forwards;
-            animation-delay: var(--delay);
-        }
-
-        @keyframes confettiFall {
-            0% {
-                opacity: 1;
-                transform: translateY(0) rotate(0deg);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(100vh) rotate(720deg);
-            }
-        }
-
-        /* ============================================ */
-        /* FOOTER                                       */
-        /* ============================================ */
-        .footer {
-            margin-top: auto;
-            padding: 24px 0;
-            text-align: center;
-        }
-
-        .footer__text {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        .footer__text a {
-            color: var(--accent-gold);
-            text-decoration: none;
-        }
-
-        .footer__tech {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 8px;
-        }
-
-        .footer__tech-badge {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-            background: var(--bg-card);
-            padding: 4px 10px;
-            border-radius: 100px;
-            border: 1px solid var(--glass-border);
-        }
-
-        /* ============================================ */
-        /* RECIBO CRIPTOGRAFICO                         */
-        /* ============================================ */
+        /* Recibo */
         .receipt-section {
-            width: 100%;
-            background: rgba(10, 10, 15, 0.8);
-            border: 1px solid var(--glass-border);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 24px;
-            animation: fadeIn 0.5s ease-out;
             display: none;
+            background: rgba(198,154,59,0.1);
+            border: 1px dashed var(--foil);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 24px;
         }
-
-        .receipt-section.visible {
-            display: block;
-        }
-
+        .receipt-section.visible { display: block; }
         .receipt__title {
-            font-size: 0.9rem;
+            font-family: "JetBrains Mono", monospace;
             font-weight: 700;
-            color: #8b5cf6;
+            color: var(--pitch);
             margin-bottom: 12px;
-            text-align: center;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--foil);
+            padding-bottom: 6px;
         }
-
         .receipt__info {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.8rem;
+            color: var(--ink);
+            margin-bottom: 12px;
             display: flex;
             flex-direction: column;
             gap: 4px;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 12px;
-            font-family: monospace;
         }
-
         .receipt__token {
             width: 100%;
             height: 60px;
-            background: #000;
-            color: #22c55e;
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            border-radius: 6px;
+            background: var(--paper);
+            color: var(--pitch-2);
+            border: 1px solid var(--line);
             padding: 8px;
-            font-family: monospace;
-            font-size: 0.75rem;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.7rem;
             resize: none;
             outline: none;
         }
 
-        /* ============================================ */
-        /* RESPONSIVO                                   */
-        /* ============================================ */
-        @media (max-width: 480px) {
-            .header__title {
-                font-size: 1.5rem;
-            }
+        /* Coleção */
+        .collection {
+            display: none;
+            margin-top: 40px;
+            border-top: 1px dashed var(--line);
+            padding-top: 30px;
+        }
+        .collection.visible { display: block; }
+        .collection__title {
+            font-family: "Anton", sans-serif;
+            font-size: 1.5rem;
+            color: var(--pitch-2);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .collection__title span { color: var(--foil); }
+        .collection__grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .collection__item {
+            background: #fff;
+            border: 4px solid #fff;
+            border-bottom-width: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transform: rotate(-2deg);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .collection__item:nth-child(even) { transform: rotate(2deg); }
+        .collection__item:hover { transform: scale(1.05) rotate(0); z-index: 2; position: relative;}
+        .collection__item img {
+            width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+            border: 1px solid var(--paper-dark);
+        }
+        .collection__item-info { 
+            text-align: center; 
+            margin-top: -12px;
+            margin-bottom: -10px;
+        }
+        .collection__item-name {
+            font-family: "Anton", sans-serif;
+            font-size: 0.8rem;
+            color: var(--pitch-2);
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .collection__item-country {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.55rem;
+            color: var(--stamp);
+        }
+        .reset-btn {
+            background: transparent;
+            color: var(--stamp);
+            border: 1px solid var(--stamp);
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        .reset-btn:hover { background: rgba(166,58,44,0.1); }
 
-            .container {
-                padding: 16px;
-            }
+        /* Confetti container (absolute) */
+        .confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; }
+        .confetti-piece {
+            position: absolute; width: 10px; height: 10px; top: -10px; opacity: 0;
+            animation: confettiFall var(--duration) ease-in forwards; animation-delay: var(--delay);
+        }
+        @keyframes confettiFall {
+            0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+            100% { opacity: 0; transform: translateY(100vh) rotate(720deg); }
         }
     </style>
 </head>
-
 <body>
-    <div class="container">
-        <!-- HEADER -->
-        <header class="header">
-            <div class="header__badge">⚡ Lightning Network × Cashu Ecash</div>
-            <h1 class="header__title">A Figurinha Surpresa</h1>
-            <p class="header__subtitle">
-                Pague 50 sats via Lightning e revele uma figurinha rara<br>da Copa do Mundo 2026!
-            </p>
-        </header>
 
-        <!-- CARD DA FIGURINHA -->
-        <div class="sticker-card" id="stickerCard">
-            <div class="sticker-image-wrapper">
-                <div class="mystery-content" id="mysteryContent">
-                    <div class="mystery-icon">❓</div>
-                    <div class="mystery-label">Figurinha Misteriosa</div>
+<div class="topbar">
+    <div class="wrap">
+        <span>A FIGURINHA SURPRESA — LOJA OFICIAL</span>
+    </div>
+</div>
+
+<main class="page wrap">
+    <div class="hero-grid">
+        <div>
+            <p class="eyebrow">Copa do Mundo 2026 · Pacotinho Avulso</p>
+            <h1>Revelar <span>Craque</span></h1>
+            <p class="lead">Pague 50 sats via Lightning de forma privada com Cashu e receba uma figurinha surpresa para a sua coleção.</p>
+            
+            <button class="buy-btn" id="buyBtn" onclick="handleBuy()">
+                ⚡ Revelar Figurinha Rara — 50 Sats
+            </button>
+            <button class="new-buy-btn" id="newBuyBtn" onclick="resetForNewPurchase()">
+                🔄 Revelar Outra Figurinha — 50 Sats
+            </button>
+
+            <div class="payment-section" id="paymentSection">
+                <div class="qr-wrapper" id="qrWrapper"></div>
+                <div class="invoice-box">
+                    <span class="invoice-text" id="invoiceText">...</span>
+                    <button class="copy-btn" id="copyBtn" onclick="copyInvoice()">Copiar</button>
                 </div>
-                <img class="sticker-revealed-img" id="revealedImg" src="" alt="Figurinha revelada">
+                <button class="confirm-btn" id="confirmBtn" onclick="onConfirmBtnClick()">
+                    ✓ Já Paguei
+                </button>
+            </div>
+
+            <div class="receipt-section" id="receiptSection">
+                <div class="receipt__title">RECIBO CRIPTOGRÁFICO (ECASH)</div>
+                <div class="receipt__info">
+                    <span>Status: Pago via Lightning</span>
+                    <span>Valor: 50 Sats</span>
+                    <span id="receiptProofs">Moedas geradas: 0</span>
+                </div>
+                <textarea class="receipt__token" id="receiptToken" readonly></textarea>
+                <button class="copy-btn" style="margin-top: 8px; width: 100%;" id="copyTokenBtn" onclick="copyToken()">Copiar Token</button>
+            </div>
+        </div>
+
+        <div>
+            <div class="sticker-slot" id="stickerCard">
+                <div class="sticker-base">
+                    <div class="mystery-content" id="mysteryContent">
+                        <div class="mystery-icon">?</div>
+                        <div class="mystery-label">Figurinha<br>Surpresa</div>
+                    </div>
+                    <img class="sticker-revealed-img" id="revealedImg" src="" alt="Figurinha revelada">
+                </div>
+                <div class="peel"></div>
+                <div class="stamp-badge">50 SATS</div>
             </div>
             <div class="sticker-info">
                 <div class="sticker-info__name" id="playerName"></div>
@@ -708,65 +519,21 @@
                 <div class="sticker-info__placeholder">Quem será o craque escondido?</div>
             </div>
         </div>
-
-        <!-- BOTÃO DE COMPRA -->
-        <button class="buy-btn" id="buyBtn" onclick="handleBuy()">
-            ⚡ Revelar Figurinha Rara — 50 Sats
-        </button>
-
-        <!-- BOTÃO COMPRAR OUTRA -->
-        <button class="new-buy-btn" id="newBuyBtn" onclick="resetForNewPurchase()">
-            🔄 Revelar Outra Figurinha — 50 Sats
-        </button>
-
-        <!-- RECIBO CRIPTOGRÁFICO -->
-        <div class="receipt-section" id="receiptSection">
-            <div class="receipt__title">🔐 Recibo Criptográfico (Ecash)</div>
-            <div class="receipt__info">
-                <span>Status: Pago via Lightning ⚡</span>
-                <span>Valor: 50 Sats</span>
-                <span id="receiptProofs">Moedas geradas: 0</span>
-            </div>
-            <textarea class="receipt__token" id="receiptToken" readonly></textarea>
-            <button class="copy-btn" style="margin-top: 8px; width: 100%;" id="copyTokenBtn"
-                onclick="copyToken()">Copiar Token</button>
-        </div>
-
-        <!-- SEÇÃO DE PAGAMENTO -->
-        <div class="payment-section" id="paymentSection">
-            <div class="qr-wrapper" id="qrWrapper"></div>
-            <div class="invoice-box">
-                <span class="invoice-text" id="invoiceText">...</span>
-                <button class="copy-btn" id="copyBtn" onclick="copyInvoice()">Copiar</button>
-            </div>
-            <button class="confirm-btn" id="confirmBtn" onclick="onConfirmBtnClick()">
-                ✓ Já Paguei
-            </button>
-        </div>
-
-        <!-- COLEÇÃO DE FIGURINHAS JÁ REVELADAS -->
-        <div class="collection" id="collectionSection">
-            <div class="collection__title">📚 Sua Coleção (<span id="collectionCount">0</span>/5)</div>
-            <div class="collection__grid" id="collectionGrid"></div>
-            <button class="reset-btn" onclick="resetCollection()">🗑️ Resetar Coleção</button>
-        </div>
-
-        <!-- FOOTER -->
-        <footer class="footer">
-            <p class="footer__text">
-                Projeto Final — Protocolo Bitcoin (UnB)<br>
-                Pagamentos privados via <a href="https://cashu.space" target="_blank">Cashu Ecash</a>
-            </p>
-            <div class="footer__tech">
-                <span class="footer__tech-badge">FastAPI</span>
-                <span class="footer__tech-badge">Cashu NUT-04</span>
-                <span class="footer__tech-badge">BDHKE</span>
-            </div>
-        </footer>
     </div>
 
-    <!-- CONFETTI CONTAINER -->
-    <div class="confetti-container" id="confettiContainer"></div>
+    <div class="collection" id="collectionSection">
+        <h2 class="collection__title">Sua Coleção (<span id="collectionCount">0</span>/5)</h2>
+        <div class="collection__grid" id="collectionGrid"></div>
+        <button class="reset-btn" onclick="resetCollection()">Resetar Coleção</button>
+    </div>
+</main>
+
+<footer style="text-align: center; padding: 40px 0; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--pitch); border-top: 1px dashed var(--line); margin-top: 20px;">
+    Projeto Final — Protocolo Bitcoin (UnB)<br>
+    Pagamentos privados via <a href="https://cashu.space" target="_blank" style="color: var(--foil);">Cashu Ecash</a>
+</footer>
+
+<div class="confetti-container" id="confettiContainer"></div>
 
     <script>
         // ============================================
