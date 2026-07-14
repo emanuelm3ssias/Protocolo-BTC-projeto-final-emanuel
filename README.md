@@ -22,7 +22,7 @@ Uma aplicação web minimalista que vende uma única figurinha rara da Copa do M
 
 ## 🔗 Links Obrigatórios
 
-- **[📹 Apresentação em Vídeo]()**
+- **[📹 Apresentação em Vídeo](https://unbbr-my.sharepoint.com/:v:/g/personal/232012983_aluno_unb_br/IQCVKKRai1LQT6bU2qRXLBJVAT5gRmLdMndoorZlq7dtmFc?e=S0cn4V)**
 - **[📄 Artigo Web — GitHub Pages]()**
 
 ---
