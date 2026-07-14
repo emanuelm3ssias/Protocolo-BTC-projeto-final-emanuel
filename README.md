@@ -1,4 +1,4 @@
-# ⚡ A Figurinha Surpresa — Copa do Mundo 2026
+# A Figurinha Surpresa — Copa do Mundo 2026
 
 **Venda de colecionáveis digitais surpresa usando micropagamentos privados com Cashu Ecash.**
 
