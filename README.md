@@ -23,7 +23,7 @@ Uma aplicação web minimalista que vende uma única figurinha rara da Copa do M
 ## 🔗 Links Obrigatórios
 
 - **[📹 Apresentação em Vídeo](https://unbbr-my.sharepoint.com/:v:/g/personal/232012983_aluno_unb_br/IQCVKKRai1LQT6bU2qRXLBJVAT5gRmLdMndoorZlq7dtmFc?e=S0cn4V)**
-- **[📄 Artigo Web — GitHub Pages]()**
+- **[📄 Artigo Web — GitHub Pages](https://emanuelm3ssias.github.io/Protocolo-BTC-projeto-final-emanuel/)**
 
 ---
 
@@ -61,7 +61,7 @@ Uma aplicação web minimalista que vende uma única figurinha rara da Copa do M
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/Prof-Edil/projeto-final-emanuel.git
+git clone https://github.com/emanuelm3ssias/Protocolo-BTC-projeto-final-emanuel.git
 cd projeto-final-emanuel
 ```
 
